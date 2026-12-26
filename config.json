@@ -1,0 +1,316 @@
+{
+  "name": "NGX Watcher",
+  "timezone": "UTC",
+  "default_near_pct": 5.0,
+  "notify_when_clear": true,
+  "request_timeout_seconds": 8,
+  "fetch_workers": 4,
+  "moving_averages": {
+    "enabled": true,
+    "near_pct": 5.0,
+    "source": "tradingview_public_scanner",
+    "capture_hour_utc": 21
+  },
+  "dashboard": {
+    "path": "index.html"
+  },
+  "market_pulse": {
+    "enabled": true,
+    "symbol": "NGX30",
+    "exchange": "NSENG",
+    "source": "tradingview_public_scanner"
+  },
+  "community_liquidity": {
+    "source": "Qualitative assessment",
+    "scale": "1–5",
+    "scores": {
+      "ACCESSCORP": "5",
+      "ARADEL": "3",
+      "BETAGLAS": "2–3",
+      "DANGCEM": "2–3",
+      "FCMB": "4",
+      "FIDELITYBK": "4",
+      "FIDSON": "2",
+      "FIRSTHOLDCO": "4–5",
+      "GTCO": "5",
+      "JAIZBANK": "2–3",
+      "MECURE": "1–2",
+      "MTNN": "4–5",
+      "NAHCO": "3–4",
+      "NESTLE": "2–3",
+      "NGXGROUP": "3–4",
+      "OKOMUOIL": "2–3",
+      "PRESCO": "2–3",
+      "SEPLAT": "2–3",
+      "STANBIC": "4",
+      "TIP": "1–2",
+      "UBA": "5",
+      "WEMABANK": "4",
+      "ZENITHBANK": "5"
+    }
+  },
+  "currency": "NGN",
+  "source": "https://afx.kwayisi.org/ngx/{symbol_lower}.html",
+  "listing_pages": [
+    "https://afx.kwayisi.org/ngx/",
+    "https://afx.kwayisi.org/ngx/?page=2"
+  ],
+  "fallback_sources": [
+    {
+      "name": "NGX official delayed prices",
+      "type": "ngx_official_equities",
+      "url": "https://doclib.ngxgroup.com/REST/api/statistics/equities/?market=&sector=&orderby=&pageSize=300&pageNo=0"
+    }
+  ],
+  "watchlist": [
+    {
+      "name": "Dangote Refinery",
+      "symbol": "DANGREF",
+      "target": 500.0,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Dangote Refinery PT2",
+      "symbol": "DANGREF",
+      "target": 1000.0,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "FirstBank",
+      "symbol": "FIRSTHOLDCO",
+      "target": 102.0,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "FirstBank PT2",
+      "symbol": "FIRSTHOLDCO",
+      "target": 89.0,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "FirstBank PT3",
+      "symbol": "FIRSTHOLDCO",
+      "target": 48.0,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Dangote Cement",
+      "symbol": "DANGCEM",
+      "monitor_only": true,
+      "enabled": true
+    },
+    {
+      "name": "NAHCO",
+      "symbol": "NAHCO",
+      "monitor_only": true,
+      "enabled": true
+    },
+    {
+      "name": "GTCO",
+      "symbol": "GTCO",
+      "target": 95.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Zenith Bank",
+      "symbol": "ZENITHBANK",
+      "target": 96.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Access Holdings",
+      "symbol": "ACCESSCORP",
+      "target": 21.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Stanbic IBTC",
+      "symbol": "STANBIC",
+      "target": 135.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "UBA",
+      "symbol": "UBA",
+      "target": 31.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Aradel",
+      "symbol": "ARADEL",
+      "target": 1270.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Aradel PT2",
+      "symbol": "ARADEL",
+      "target": 1050.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Okomu Oil",
+      "symbol": "OKOMUOIL",
+      "target": 1100.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Presco",
+      "symbol": "PRESCO",
+      "target": 1700.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Seplat",
+      "symbol": "SEPLAT",
+      "target": 7000.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Seplat PT2",
+      "symbol": "SEPLAT",
+      "target": 12500.0,
+      "direction": "above_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "MeCure",
+      "symbol": "MECURE",
+      "target": 45.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "The Initiates Plc",
+      "symbol": "TIP",
+      "target": 18.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Jaiz Bank",
+      "symbol": "JAIZBANK",
+      "target": 6.5,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Fidson Healthcare",
+      "symbol": "FIDSON",
+      "target": 75.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Fidson Healthcare PT2",
+      "symbol": "FIDSON",
+      "target": 55.0,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Fidson Healthcare PT3",
+      "symbol": "FIDSON",
+      "target": 65.0,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Beta Glass",
+      "symbol": "BETAGLAS",
+      "target": 400.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "MTN Nigeria",
+      "symbol": "MTNN",
+      "target": 675.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Fidelity Bank",
+      "symbol": "FIDELITYBK",
+      "target": 15.0,
+      "direction": "above_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Fidelity Bank PT2",
+      "symbol": "FIDELITYBK",
+      "target": 16.3,
+      "direction": "above_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "FCMB Group",
+      "symbol": "FCMB",
+      "target": 10.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Wema Bank",
+      "symbol": "WEMABANK",
+      "target": 21.5,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Wema Bank PT2",
+      "symbol": "WEMABANK",
+      "target": 23.5,
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Nestlé Nigeria",
+      "symbol": "NESTLE",
+      "target": 2200.0,
+      "direction": "below_or_equal",
+      "near_pct": 5.0,
+      "enabled": true
+    },
+    {
+      "name": "Nigerian Exchange Group",
+      "symbol": "NGXGROUP",
+      "monitor_only": true,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+state.json
+sma_history.json
+__pycache__/
+*.tmp

@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NGX Watcher"><title>NGX Watcher — Saturday, 26 Dec 2026 close</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+:root { --canvas:#eef2f6; --paper:#fff; --surface:#f7f9fb; --surface-raised:#fff; --line:#dfe6ed; --line-strong:#ccd7e1; --ink:#10253e; --muted:#65758a; --faint:#8796a8; --accent:#008f6b; --accent-dark:#00694f; --accent-soft:#e9f7f1; --amber:#9a6700; --amber-soft:#fff5df; --green:#087a59; --green-soft:#eaf7f1; --red:#b4233d; --red-soft:#fff0f2; }
+* { box-sizing:border-box } html { background:var(--canvas) } body { max-width:100%; min-height:100vh; margin:0; overflow-x:hidden; background:radial-gradient(900px 480px at 8% -8%,#d9eee8 0%,transparent 68%),var(--canvas); color:var(--ink); font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:15px; line-height:1.48; font-variant-numeric:tabular-nums } button,input,select { font:inherit } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 } .page { width:min(1520px,calc(100% - 40px)); margin:28px auto 48px; padding:clamp(24px,3vw,42px); background:var(--paper); border:1px solid rgba(203,215,225,.65); box-shadow:0 20px 54px rgba(21,45,72,.10) }
+.header { margin-bottom:26px; padding-bottom:27px; border-bottom:1px solid var(--line) } .eyebrow { margin:0 0 10px; color:var(--accent); font-size:.72rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase } h1 { max-width:850px; margin:0; color:#071d34; font-size:clamp(2.2rem,5.1vw,4.55rem); font-weight:800; letter-spacing:-.065em; line-height:.93 } .header-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; color:var(--muted); font-size:.78rem; font-weight:600 } .header-meta span { padding:7px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface) }
+.signal-overview { display:grid; grid-template-columns:minmax(205px,.9fr) minmax(330px,1.65fr) repeat(3,minmax(120px,.52fr)); gap:10px; margin-bottom:12px } .overview-primary,.overview-stat,.market-pulse { min-height:116px; border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:18px } .overview-primary { border-left:5px solid var(--accent); background:linear-gradient(120deg,var(--accent-soft),#f9fcfb 72%) } .overview-label,.overview-stat span,.pulse-heading span { display:block; color:var(--muted); font-size:.67rem; font-weight:800; letter-spacing:.075em; text-transform:uppercase } .overview-primary strong { display:block; margin:8px 0 4px; color:var(--accent-dark); font-size:1.72rem; letter-spacing:-.05em } .overview-primary p,.overview-stat small { margin:0; color:var(--muted); font-size:.79rem } .overview-stat strong { display:block; margin:12px 0 2px; font-size:1.5rem; letter-spacing:-.045em } .market-pulse { position:relative; overflow:hidden; background:linear-gradient(125deg,#f1faf6 0%,#fff 68%); border-color:#cce5da } .market-pulse::after { position:absolute; inset:auto -12px -42px auto; width:155px; height:155px; border:22px solid rgba(0,143,107,.07); border-radius:50%; content:"" } .pulse-heading { display:flex; align-items:center; justify-content:space-between; gap:12px } .pulse-heading small { color:#678078; font-size:.64rem; font-weight:800; white-space:nowrap } .pulse-main { position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:8px } .pulse-main strong { display:block; color:#073125; font-size:1.85rem; letter-spacing:-.055em; line-height:1 } .pulse-change { align-self:flex-start; margin-top:2px; font-size:.77rem; font-weight:800; text-align:right; white-space:nowrap } .pulse-change small { display:block; margin-top:2px; color:var(--muted); font-size:.66rem; font-weight:700; text-transform:uppercase } .up { color:var(--green) } .down { color:var(--red) } .flat { color:var(--muted) } .pulse-metrics { position:relative; z-index:1; display:flex; gap:22px; margin-top:15px } .pulse-metrics span { display:grid; gap:2px } .pulse-metrics b { font-size:.78rem; font-weight:800 } .pulse-metrics small { color:var(--muted); font-size:.66rem; font-weight:700 } .unavailable-pulse { background:#f8fafb; border-color:var(--line) } .unavailable-pulse strong { display:block; margin-top:8px; font-size:1.85rem } .unavailable-pulse p { margin:4px 0 0; color:var(--muted); font-size:.75rem } .insight { margin:0 0 24px; padding:13px 15px; border-left:3px solid #87cbb6; color:var(--muted); background:#f8fbfa; font-size:.83rem } .insight strong { color:var(--ink); font-weight:800 }
+.toolbar { display:flex; align-items:center; gap:9px; margin-bottom:12px; padding:9px; border:1px solid var(--line); border-radius:10px; background:var(--surface) } @media(min-width:761px) { .toolbar { position:sticky; top:12px; z-index:6; box-shadow:0 10px 24px rgba(13,39,61,.10) } } .search { position:relative; flex:1; min-width:180px } .search svg { position:absolute; top:50%; left:13px; width:17px; height:17px; color:var(--faint); transform:translateY(-50%) } input,select { width:100%; min-height:42px; border:1px solid var(--line-strong); border-radius:7px; outline:0; background:var(--surface-raised); color:var(--ink) } input { padding:0 13px 0 38px } select { width:auto; min-width:148px; padding:0 44px 0 12px; appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none'%3E%3Cpath d='m1 1 6 6 6-6' stroke='%23008f6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 18px center; background-size:14px 8px } input::placeholder { color:#98a4b1 } input:focus,select:focus,.filter-choice:focus-visible { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,143,107,.12) } .quick-filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap } .filter-choice { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 10px; border:1px solid #cad7df; border-radius:8px; background:#fff; color:#52657a; cursor:pointer; font-size:.72rem; font-weight:800; white-space:nowrap } .filter-choice:hover:not(.is-active) { border-color:#b7c5d0; color:#40566b; background:#f8fafb } .filter-choice.is-active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-dark) } .filter-choice strong { color:var(--accent); font-size:.68rem }
+.table-shell { overflow-x:auto; overflow-y:hidden; border:1px solid var(--line); border-radius:10px; background:var(--paper) } table { width:100%; min-width:1080px; border-collapse:collapse; table-layout:fixed } thead { position:sticky; top:0; z-index:2 } th { padding:12px 10px; border-bottom:1px solid var(--line-strong); background:#f5f8fa; color:var(--muted); font-size:.64rem; font-weight:800; letter-spacing:.07em; text-align:left; text-transform:uppercase } th.num { text-align:right } td { padding:14px 10px; border-bottom:1px solid var(--line); vertical-align:middle } .price-display { display:inline-flex; align-items:center; gap:5px; color:#0b2139; font-size:1.08rem; font-weight:800; letter-spacing:-.032em; line-height:1.18 } td.num .price-display { justify-content:flex-end } .price-trend { display:inline-block; font-size:.62em; font-weight:800; line-height:1 } .price-trend.up { color:var(--green) } .price-trend.down { color:var(--red) } .price-trend.flat { color:var(--muted); background:#eef2f5 } tbody tr { transition:background .15s ease } tbody tr:hover { background:#f4faf7 } tbody tr:last-child td { border-bottom:0 } td:nth-child(4) { background:#f7f9fb } th:nth-child(4) { background:#eef2f5 } tbody tr:hover td:nth-child(4) { background:#f1f5f7 } .security strong { display:block; color:#0b2139; font-size:1.08rem; font-weight:800; letter-spacing:-.032em; line-height:1.18 } .security-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:4px } .security-meta .ticker { display:inline; margin:0; color:var(--accent); font-size:.69rem; font-weight:800; letter-spacing:.065em } .num { text-align:right } .targets { color:#34465a; font-size:.78rem; font-weight:600; line-height:1.65 }
+.badge,.signal { display:inline-flex; align-items:center; gap:5px; width:max-content; border-radius:999px; font-size:.68rem; font-weight:800; white-space:nowrap } .badge { margin-top:5px; padding:3px 7px; border:1px solid transparent } td.num .badge { display:flex; margin-left:auto } td.num .unavailable { display:block } .signal { padding:5px 8px; border:1px solid transparent } .liquidity { display:inline-block; margin:0; padding:2px 6px; border:1px solid transparent; border-radius:999px; font-size:.61rem; font-weight:800; letter-spacing:.02em; line-height:1.35; white-space:nowrap } .liquidity-high { color:#086c4e; border-color:#9ed8c1; background:#dff3ea } .liquidity-medium { color:#8a5a00; border-color:#efd08b; background:#fff3d6 } .liquidity-low { color:#a12b42; border-color:#edb5c1; background:#ffeaee } .liquidity-neutral { color:#667789; border-color:#d9e0e6; background:#f4f6f8 } .near { color:var(--amber); border-color:#efd798; background:var(--amber-soft) } .positive-1,.positive-2,.positive-3,.positive-4 { color:var(--green); border-color:#bde3d4; background:var(--green-soft) } .positive-3,.positive-4 { background:#dff2ea } .negative-1,.negative-2,.negative-3,.negative-4 { color:var(--red); border-color:#f0bec7; background:var(--red-soft) } .negative-3,.negative-4 { background:#ffe5e9 } .muted { color:var(--muted); border-color:var(--line); background:#f4f6f8 } .unavailable { color:var(--faint); font-size:.76rem; font-style:italic }
+.security strong,.watch-card h2 { display:flex; align-items:center; gap:6px } .target-indicator { display:inline-flex; align-items:center; justify-content:center; width:13px; height:13px; border-radius:50%; font-size:.61rem; font-weight:800; line-height:1; transform:translateY(-1px) } .target-indicator-mark { display:block } .target-indicator.target-ready { color:var(--green); background:var(--green-soft) } .target-indicator.target-near { color:#778596; background:#edf1f4 } .target-level { display:flex; align-items:center; gap:5px; min-width:0; padding:2px 0; white-space:nowrap } .target-dot { font-size:.48rem; line-height:1 } .target-level.target-ready .target-dot { color:var(--green) } .target-level.target-near .target-dot { color:#8a97a4 } .target-level.target-watch .target-dot { color:#b0bac4 } .targets .target-level + .target-level { margin-top:3px; border-top:1px solid #dce4ea } .mobile-list { display:none } .watch-card { position:relative; overflow:hidden; border:1px solid #dbe4ec; border-radius:14px; background:linear-gradient(145deg,#fff 0%,#fbfcfd 100%); padding:18px; margin-bottom:13px; box-shadow:0 10px 24px rgba(21,45,72,.055),0 1px 2px rgba(21,45,72,.045) } .watch-card::before { position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(#b9ded1,#edf7f3 58%,transparent); content:"" } .watch-card-top { display:flex; justify-content:space-between; gap:14px; align-items:flex-start } .watch-card h2 { margin:0; color:#0b2139; font-size:1.08rem; font-weight:800; letter-spacing:-.032em; line-height:1.18 } .close { min-width:80px; padding-left:12px; border-left:1px solid var(--line); text-align:right; white-space:nowrap } .close strong { display:block; color:#0b2139; font-size:1.08rem; font-weight:800; letter-spacing:-.032em; line-height:1.18 } .close .price-display { gap:6px } .close .price-trend { display:inline-flex; align-items:center; border-radius:999px; font-size:.48rem; line-height:1; vertical-align:1px; white-space:nowrap } .close .price-trend.up { background:var(--green-soft) } .close .price-trend.down { background:var(--red-soft) } .close .price-trend.flat { background:#eef2f5 } .card-signal { margin:16px 0 16px } .card-signal .signal { padding:6px 10px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.42) } .metric-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:hidden; border:1px solid #dce5ec; border-radius:10px; background:var(--line) } .metric { min-height:98px; padding:13px 12px 11px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(255,255,255,.94) } .metric.target-metric { position:relative; background:linear-gradient(135deg,#f3f6f8,#fafcfd) } .metric.target-metric::after { position:absolute; top:13px; bottom:13px; left:0; width:2px; background:#cbd5dd; content:"" } .metric:nth-child(2n) { border-right:0 } .metric:nth-last-child(-n+2) { border-bottom:0 } .metric-label { display:block; color:#718096; font-size:.61rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase } .metric strong { display:block; margin-top:6px; color:#132b46; font-size:.94rem; letter-spacing:-.02em; line-height:1.28 } .metric .badge { margin-top:7px; font-size:.62rem } .target-value { margin-top:7px !important; color:#506073 !important; font-size:.74rem !important; font-weight:700 !important; letter-spacing:0 !important; line-height:1.55 !important } .target-value .target-level { padding:2px 0 } .target-value .target-level + .target-level { margin-top:3px; border-top:1px solid #dce4ea }
+.empty { padding:32px 16px; color:var(--muted); text-align:center } .is-hidden { display:none !important } footer { display:grid; gap:4px; margin:28px 0 0; padding-top:18px; border-top:1px solid var(--line); color:#98a4b1; font-size:.74rem; font-weight:600; line-height:1.5 } .footer-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px } .footer-row span:last-child { text-align:right } .footer-labels { color:#708197; font-size:.64rem; font-weight:800; letter-spacing:.075em; text-transform:uppercase } .footer-values { color:#98a4b1 }
+@media(max-width:1180px) { .signal-overview { grid-template-columns:minmax(220px,1fr) minmax(290px,1.45fr) repeat(2,minmax(120px,.55fr)) } .overview-stat:last-child { display:none } .overview-primary,.overview-stat,.market-pulse { padding:14px } th,td { padding-left:12px; padding-right:12px } }
+@media(max-width:760px) { body { background:linear-gradient(180deg,#f4f8f8 0,#fff 25rem) } .page { width:100%; min-height:100vh; margin:0; padding:calc(20px + env(safe-area-inset-top)) 14px 38px; border:0; background:transparent; box-shadow:none } .header { margin-bottom:20px; padding-bottom:22px } h1 { font-size:clamp(2.3rem,11vw,3.3rem); line-height:.95 } .header-meta { display:block; margin-top:15px; font-size:.75rem } .header-meta span { display:table; margin-top:5px } .signal-overview { grid-template-columns:1fr 1fr; gap:8px } .market-pulse,.overview-primary { grid-column:1 / -1; min-height:106px } .market-pulse { order:-1 } .overview-stat { min-height:90px; padding:13px } .overview-stat:last-child { display:none } .overview-stat strong { margin-top:8px; font-size:1.23rem } .pulse-main strong { font-size:1.65rem } .pulse-metrics { margin-top:13px; gap:18px } .insight { margin-bottom:17px; font-size:.79rem } .toolbar { position:sticky; top:calc(env(safe-area-inset-top) + 8px); z-index:5; flex-wrap:wrap; gap:8px; padding:9px; margin:0 -1px 13px; border-color:#d7e2e8; border-radius:12px; background:rgba(247,250,251,.94); box-shadow:0 12px 24px rgba(30,57,77,.09); backdrop-filter:blur(12px) } .search { flex-basis:100% } .search input { min-height:46px; border-radius:9px; background:#fff; font-weight:600 } .quick-filters { width:100%; flex-wrap:nowrap } .filter-choice { flex:1; min-width:0; justify-content:center; min-height:40px; padding:0 7px; font-size:.67rem } select { flex:1; min-width:0; min-height:40px; border-radius:8px; font-size:.78rem; font-weight:700 } .table-shell { display:none } .mobile-list { display:block } footer { font-size:.7rem } }
+@media(max-width:340px) { .overview-primary strong { font-size:1.45rem } .overview-stat span,.metric-label { font-size:.59rem } .metric { padding:9px } }
+</style></head><body><main class="page">
+<header class="header"><p class="eyebrow">NGX Research</p><h1>NGX Watcher</h1><div class="header-meta"><span>Updated 26 Dec 2026 · 07:46 UTC</span><span>Version 1.0.0</span></div></header>
+<section class="signal-overview" aria-label="Watchlist summary">
+  <div class="overview-primary"><span class="overview-label">Today’s setup</span><strong>4 near key levels</strong><p>4 near 200D · 0 near 200W</p></div>
+  <div class="market-pulse">
+      <div class="pulse-heading"><span>NGX 30 market pulse</span><small>Broad-market context</small></div>
+      <div class="pulse-main"><div><strong>8,813.96</strong></div><span class="pulse-change up">▲ +1.7% <small>today</small></span></div>
+      <div class="pulse-metrics"><span><b class="up">Above 200D</b><small>+1.2% vs 200D</small></span><span><b>-2.9%</b><small>1-month change</small></span></div>
+    </div>
+  <div class="overview-stat"><span>Tracked target zone</span><strong>3</strong><small>at or near a configured level</small></div>
+  <div class="overview-stat"><span>Weekly trend coverage</span><strong>21/24</strong><small>with a completed 200W SMA</small></div>
+  <div class="overview-stat"><span>Watchlist</span><strong>24</strong><small>securities monitored</small></div>
+</section>
+<section class="toolbar" aria-label="Watchlist controls">
+  <label class="search"><span class="sr-only">Search securities</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.35-4.35"></path></svg><input id="search" type="search" placeholder="Search company or ticker" autocomplete="off"></label>
+  <select id="filter" aria-label="Filter watchlist"><option value="all">All signals</option><option value="near-key">Near key levels</option><option value="near-target">Near targets</option><option value="below">Below 200D</option><option value="above">Above 200D</option><option value="target">Has tracked target</option></select>
+  <select id="sort" aria-label="Sort watchlist"><option value="daily">200D rank</option><option value="ath">ATH drop</option><option value="name">Name</option><option value="order">Watchlist order</option></select>
+  <div class="quick-filters" aria-label="Priority filters"><button class="filter-choice" type="button" data-filter-choice="near-target" aria-pressed="false">Near target <strong>3</strong></button><button class="filter-choice" type="button" data-filter-choice="near-key" aria-pressed="false">Near key levels <strong>4</strong></button></div>
+</section>
+<div class="table-shell"><table><colgroup><col style="width:12%"><col style="width:13%"><col style="width:12%"><col style="width:15%"><col style="width:16%"><col style="width:16%"><col style="width:17%"></colgroup><thead><tr><th>Security</th><th>Primary signal</th><th class="num">Close</th><th class="num">Price target(s)</th><th class="num">All-time high</th><th class="num">200-day SMA</th><th class="num">200-week SMA</th></tr></thead><tbody id="table-body">
+          <tr class="watch-row" data-key="ARADEL-0" data-search="aradel aradel" data-state="below" data-target="true" data-near-target="true" data-near-key="false" data-order="0" data-daily="-30.822214788371618" data-ath="-49.62944664031621">
+            <td class="security"><strong>Aradel<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></strong><div class="security-meta"><span class="ticker">ARADEL</span><span class="liquidity liquidity-medium" title="Community liquidity 3/5, qualitative assessment">3/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦1,019.5<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦1,270 (-19.7%)</span></span><span class="target-level target-near" title="Price target · Target-Near"><span class="target-dot" aria-hidden="true">●</span><span>₦1,050 (-2.9%)</span></span></td>
+            <td class="num">₦2,024<span class="badge negative-4"><span aria-hidden="true">●</span>Below 49.6%</span></td>
+            <td class="num">₦1,473.74<span class="badge negative-4"><span aria-hidden="true">●</span>Below 30.8%</span></td>
+            <td class="num"><span class="unavailable">Not available</span></td>
+          </tr>
+          <tr class="watch-row" data-key="OKOMUOIL-1" data-search="okomu oil okomuoil" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="1" data-daily="-29.179509252890192" data-ath="-42.01699716713881">
+            <td class="security"><strong>Okomu Oil<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></strong><div class="security-meta"><span class="ticker">OKOMUOIL</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦1,023.4<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦1,100 (-7.0%)</span></span></td>
+            <td class="num">₦1,765<span class="badge negative-4"><span aria-hidden="true">●</span>Below 42.0%</span></td>
+            <td class="num">₦1,445.06<span class="badge negative-3"><span aria-hidden="true">●</span>Below 29.2%</span></td>
+            <td class="num">₦705.16<span class="badge positive-2"><span aria-hidden="true">●</span>Above 45.1%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="PRESCO-2" data-search="presco presco" data-state="below" data-target="true" data-near-target="true" data-near-key="false" data-order="2" data-daily="-20.538710964035022" data-ath="-30.00345512654401">
+            <td class="security"><strong>Presco<span class="target-indicator target-near" title="A monitored target is nearby" aria-label="A monitored target is nearby"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></strong><div class="security-meta"><span class="ticker">PRESCO</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦1,620.7<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-near" title="Price target · Target-Near"><span class="target-dot" aria-hidden="true">●</span><span>₦1,700 (-4.7%)</span></span></td>
+            <td class="num">₦2,315.4<span class="badge negative-4"><span aria-hidden="true">●</span>Below 30.0%</span></td>
+            <td class="num">₦2,039.61<span class="badge negative-3"><span aria-hidden="true">●</span>Below 20.5%</span></td>
+            <td class="num">₦942.38<span class="badge positive-2"><span aria-hidden="true">●</span>Above 72.0%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="NAHCO-3" data-search="nahco nahco" data-state="below" data-target="false" data-near-target="false" data-near-key="false" data-order="3" data-daily="-17.888488499939626" data-ath="-42.96749986205375">
+            <td class="security"><strong>NAHCO</strong><div class="security-meta"><span class="ticker">NAHCO</span><span class="liquidity liquidity-medium" title="Community liquidity 3/5, qualitative assessment">3/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦129.2<span class="price-trend up" role="img" aria-label="Up 0.1% versus prior close" title="Up 0.1% versus prior close">▲ 0.1%</span></span></td>
+            <td class="num targets">—</td>
+            <td class="num">₦226.54<span class="badge negative-4"><span aria-hidden="true">●</span>Below 43.0%</span></td>
+            <td class="num">₦157.35<span class="badge negative-2"><span aria-hidden="true">●</span>Below 17.9%</span></td>
+            <td class="num">₦70.28<span class="badge positive-3"><span aria-hidden="true">●</span>Above 83.8%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="GTCO-4" data-search="gtco gtco" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="4" data-daily="-15.97850851972391" data-ath="-32.27142402038865">
+            <td class="security"><strong>GTCO</strong><div class="security-meta"><span class="ticker">GTCO</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦106.3<span class="price-trend down" role="img" aria-label="Down 1.1% versus prior close" title="Down 1.1% versus prior close">▼ 1.1%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦95 (+11.9%)</span></span></td>
+            <td class="num">₦156.95<span class="badge negative-4"><span aria-hidden="true">●</span>Below 32.3%</span></td>
+            <td class="num">₦126.52<span class="badge negative-2"><span aria-hidden="true">●</span>Below 16.0%</span></td>
+            <td class="num">₦71.42<span class="badge positive-2"><span aria-hidden="true">●</span>Above 48.8%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="UBA-5" data-search="uba uba" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="5" data-daily="-15.189785900301922" data-ath="-33.333333333333336">
+            <td class="security"><strong>UBA</strong><div class="security-meta"><span class="ticker">UBA</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦36.8<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦31 (+18.7%)</span></span></td>
+            <td class="num">₦55.2<span class="badge negative-4"><span aria-hidden="true">●</span>Below 33.3%</span></td>
+            <td class="num">₦43.39<span class="badge negative-2"><span aria-hidden="true">●</span>Below 15.2%</span></td>
+            <td class="num">₦31.58<span class="badge positive-1"><span aria-hidden="true">●</span>Above 16.5%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="MECURE-6" data-search="mecure mecure" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="6" data-daily="-15.094517779918027" data-ath="-45.96153846153845">
+            <td class="security"><strong>MeCure</strong><div class="security-meta"><span class="ticker">MECURE</span><span class="liquidity liquidity-low" title="Community liquidity 1/5, qualitative assessment">1/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦56.2<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦45 (+24.9%)</span></span></td>
+            <td class="num">₦104<span class="badge negative-4"><span aria-hidden="true">●</span>Below 46.0%</span></td>
+            <td class="num">₦66.19<span class="badge negative-2"><span aria-hidden="true">●</span>Below 15.1%</span></td>
+            <td class="num"><span class="unavailable">Not available</span></td>
+          </tr>
+          <tr class="watch-row" data-key="ZENITHBANK-7" data-search="zenith bank zenithbank" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="7" data-daily="-12.430967747373023" data-ath="-24.105186267348433">
+            <td class="security"><strong>Zenith Bank</strong><div class="security-meta"><span class="ticker">ZENITHBANK</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦103.9<span class="price-trend up" role="img" aria-label="Up 0.9% versus prior close" title="Up 0.9% versus prior close">▲ 0.9%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦96 (+8.2%)</span></span></td>
+            <td class="num">₦136.9<span class="badge negative-3"><span aria-hidden="true">●</span>Below 24.1%</span></td>
+            <td class="num">₦118.65<span class="badge negative-2"><span aria-hidden="true">●</span>Below 12.4%</span></td>
+            <td class="num">₦60.71<span class="badge positive-2"><span aria-hidden="true">●</span>Above 71.1%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="ACCESSCORP-8" data-search="access holdings accesscorp" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="8" data-daily="-10.487503186758207" data-ath="-34.166666666666664">
+            <td class="security"><strong>Access Holdings</strong><div class="security-meta"><span class="ticker">ACCESSCORP</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦23.7<span class="price-trend up" role="img" aria-label="Up 0.9% versus prior close" title="Up 0.9% versus prior close">▲ 0.9%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦21 (+12.9%)</span></span></td>
+            <td class="num">₦36<span class="badge negative-4"><span aria-hidden="true">●</span>Below 34.2%</span></td>
+            <td class="num">₦26.48<span class="badge negative-2"><span aria-hidden="true">●</span>Below 10.5%</span></td>
+            <td class="num">₦21.84<span class="badge positive-1"><span aria-hidden="true">●</span>Above 8.5%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="NESTLE-9" data-search="nestlé nigeria nestle" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="9" data-daily="-10.083110350757297" data-ath="-21.944035346097202">
+            <td class="security"><strong>Nestlé Nigeria</strong><div class="security-meta"><span class="ticker">NESTLE</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦2,650<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦2,200 (+20.5%)</span></span></td>
+            <td class="num">₦3,395<span class="badge negative-3"><span aria-hidden="true">●</span>Below 21.9%</span></td>
+            <td class="num">₦2,947.17<span class="badge negative-2"><span aria-hidden="true">●</span>Below 10.1%</span></td>
+            <td class="num">₦1,609.35<span class="badge positive-2"><span aria-hidden="true">●</span>Above 64.7%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="FIDSON-10" data-search="fidson healthcare fidson" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="10" data-daily="-8.12350080783457" data-ath="-35.531135531135526">
+            <td class="security"><strong>Fidson Healthcare</strong><div class="security-meta"><span class="ticker">FIDSON</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦88<span class="price-trend up" role="img" aria-label="Up 10.0% versus prior close" title="Up 10.0% versus prior close">▲ 10.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦75 (+17.3%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦55 (+60.0%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦65 (+35.4%)</span></span></td>
+            <td class="num">₦136.5<span class="badge negative-4"><span aria-hidden="true">●</span>Below 35.5%</span></td>
+            <td class="num">₦95.78<span class="badge negative-1"><span aria-hidden="true">●</span>Below 8.1%</span></td>
+            <td class="num">₦39.16<span class="badge positive-3"><span aria-hidden="true">●</span>Above 124.7%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="TIP-11" data-search="the initiates plc tip" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="11" data-daily="-8.001916626736937" data-ath="-43.26241134751773">
+            <td class="security"><strong>The Initiates Plc</strong><div class="security-meta"><span class="ticker">TIP</span><span class="liquidity liquidity-low" title="Community liquidity 1/5, qualitative assessment">1/5</span></div></td>
+            <td><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦24<span class="price-trend up" role="img" aria-label="Up 0.4% versus prior close" title="Up 0.4% versus prior close">▲ 0.4%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦18 (+33.3%)</span></span></td>
+            <td class="num">₦42.3<span class="badge negative-4"><span aria-hidden="true">●</span>Below 43.3%</span></td>
+            <td class="num">₦26.09<span class="badge negative-1"><span aria-hidden="true">●</span>Below 8.0%</span></td>
+            <td class="num">₦9.16<span class="badge positive-4"><span aria-hidden="true">●</span>Above 161.9%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="MTNN-12" data-search="mtn nigeria mtnn" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="12" data-daily="-7.787951950582272" data-ath="-18.688524590163937">
+            <td class="security"><strong>MTN Nigeria</strong><div class="security-meta"><span class="ticker">MTNN</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></td>
+            <td><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦744<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦675 (+10.2%)</span></span></td>
+            <td class="num">₦915<span class="badge negative-2"><span aria-hidden="true">●</span>Below 18.7%</span></td>
+            <td class="num">₦806.84<span class="badge negative-1"><span aria-hidden="true">●</span>Below 7.8%</span></td>
+            <td class="num">₦407.07<span class="badge positive-3"><span aria-hidden="true">●</span>Above 82.8%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="FIDELITYBK-13" data-search="fidelity bank fidelitybk" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="13" data-daily="-5.033238366571712" data-ath="-20.841683366733466">
+            <td class="security"><strong>Fidelity Bank<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></strong><div class="security-meta"><span class="ticker">FIDELITYBK</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></td>
+            <td><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></td>
+            <td class="num"><span class="price-display">₦19.75<span class="price-trend down" role="img" aria-label="Down 1.2% versus prior close" title="Down 1.2% versus prior close">▼ 1.2%</span></span></td>
+            <td class="num targets"><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦15 (+31.7%)</span></span><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦16.3 (+21.2%)</span></span></td>
+            <td class="num">₦24.95<span class="badge negative-3"><span aria-hidden="true">●</span>Below 20.8%</span></td>
+            <td class="num">₦20.8<span class="badge negative-1"><span aria-hidden="true">●</span>Below 5.0%</span></td>
+            <td class="num">₦14.94<span class="badge positive-2"><span aria-hidden="true">●</span>Above 32.2%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="JAIZBANK-14" data-search="jaiz bank jaizbank" data-state="near" data-target="true" data-near-target="false" data-near-key="true" data-order="14" data-daily="-4.65708921624598" data-ath="-47.50486066104991">
+            <td class="security"><strong>Jaiz Bank</strong><div class="security-meta"><span class="ticker">JAIZBANK</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></td>
+            <td class="num"><span class="price-display">₦8.1<span class="price-trend up" role="img" aria-label="Up 1.2% versus prior close" title="Up 1.2% versus prior close">▲ 1.2%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦6.5 (+24.6%)</span></span></td>
+            <td class="num">₦15.43<span class="badge negative-4"><span aria-hidden="true">●</span>Below 47.5%</span></td>
+            <td class="num">₦8.5<span class="badge near"><span aria-hidden="true">●</span>Below 4.7%</span></td>
+            <td class="num">₦4.11<span class="badge positive-3"><span aria-hidden="true">●</span>Above 96.9%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="BETAGLAS-15" data-search="beta glass betaglas" data-state="near" data-target="true" data-near-target="false" data-near-key="true" data-order="15" data-daily="-3.4785463850215304" data-ath="-14.46488294314381">
+            <td class="security"><strong>Beta Glass</strong><div class="security-meta"><span class="ticker">BETAGLAS</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></td>
+            <td class="num"><span class="price-display">₦511.5<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦400 (+27.9%)</span></span></td>
+            <td class="num">₦598<span class="badge negative-2"><span aria-hidden="true">●</span>Below 14.5%</span></td>
+            <td class="num">₦529.93<span class="badge near"><span aria-hidden="true">●</span>Below 3.5%</span></td>
+            <td class="num">₦229.77<span class="badge positive-3"><span aria-hidden="true">●</span>Above 122.6%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="STANBIC-16" data-search="stanbic ibtc stanbic" data-state="near" data-target="true" data-near-target="false" data-near-key="true" data-order="16" data-daily="-0.4208627686757782" data-ath="-15.672235481304696">
+            <td class="security"><strong>Stanbic IBTC</strong><div class="security-meta"><span class="ticker">STANBIC</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></td>
+            <td><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></td>
+            <td class="num"><span class="price-display">₦159<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦135 (+17.8%)</span></span></td>
+            <td class="num">₦188.55<span class="badge negative-2"><span aria-hidden="true">●</span>Below 15.7%</span></td>
+            <td class="num">₦159.67<span class="badge near"><span aria-hidden="true">●</span>Below 0.4%</span></td>
+            <td class="num">₦87.54<span class="badge positive-3"><span aria-hidden="true">●</span>Above 81.6%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="FIRSTHOLDCO-17" data-search="firstbank firstholdco" data-state="near" data-target="true" data-near-target="true" data-near-key="true" data-order="17" data-daily="2.3264060382711005" data-ath="-38.787878787878796">
+            <td class="security"><strong>FirstBank<span class="target-indicator target-near" title="A monitored target is nearby" aria-label="A monitored target is nearby"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></strong><div class="security-meta"><span class="ticker">FIRSTHOLDCO</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></td>
+            <td><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></td>
+            <td class="num"><span class="price-display">₦101<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-near" title="Price target · Target-Near"><span class="target-dot" aria-hidden="true">●</span><span>₦102 (-1.0%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦89 (+13.5%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦48 (+110.4%)</span></span></td>
+            <td class="num">₦165<span class="badge negative-4"><span aria-hidden="true">●</span>Below 38.8%</span></td>
+            <td class="num">₦98.7<span class="badge near"><span aria-hidden="true">●</span>Above 2.3%</span></td>
+            <td class="num">₦40.99<span class="badge positive-3"><span aria-hidden="true">●</span>Above 146.4%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="FCMB-18" data-search="fcmb group fcmb" data-state="above" data-target="true" data-near-target="false" data-near-key="false" data-order="18" data-daily="6.456339970692193" data-ath="-14.827586206896559">
+            <td class="security"><strong>FCMB Group</strong><div class="security-meta"><span class="ticker">FCMB</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></td>
+            <td><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></td>
+            <td class="num"><span class="price-display">₦12.35<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦10 (+23.5%)</span></span></td>
+            <td class="num">₦14.5<span class="badge negative-2"><span aria-hidden="true">●</span>Below 14.8%</span></td>
+            <td class="num">₦11.6<span class="badge positive-1"><span aria-hidden="true">●</span>Above 6.5%</span></td>
+            <td class="num">₦9.09<span class="badge positive-2"><span aria-hidden="true">●</span>Above 35.8%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="DANGCEM-19" data-search="dangote cement dangcem" data-state="above" data-target="false" data-near-target="false" data-near-key="false" data-order="19" data-daily="10.305561319775869" data-ath="-20.087248322147644">
+            <td class="security"><strong>Dangote Cement</strong><div class="security-meta"><span class="ticker">DANGCEM</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></td>
+            <td class="num"><span class="price-display">₦1,190.7<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets">—</td>
+            <td class="num">₦1,490<span class="badge negative-3"><span aria-hidden="true">●</span>Below 20.1%</span></td>
+            <td class="num">₦1,079.46<span class="badge positive-1"><span aria-hidden="true">●</span>Above 10.3%</span></td>
+            <td class="num">₦613.81<span class="badge positive-3"><span aria-hidden="true">●</span>Above 94.0%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="WEMABANK-20" data-search="wema bank wemabank" data-state="above" data-target="true" data-near-target="false" data-near-key="false" data-order="20" data-daily="14.868862157365426" data-ath="-2.9166666666666563">
+            <td class="security"><strong>Wema Bank</strong><div class="security-meta"><span class="ticker">WEMABANK</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></td>
+            <td><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></td>
+            <td class="num"><span class="price-display">₦34.95<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦21.5 (+62.6%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦23.5 (+48.7%)</span></span></td>
+            <td class="num">₦36<span class="badge near"><span aria-hidden="true">●</span>Below 2.9%</span></td>
+            <td class="num">₦30.43<span class="badge positive-1"><span aria-hidden="true">●</span>Above 14.9%</span></td>
+            <td class="num">₦14.78<span class="badge positive-3"><span aria-hidden="true">●</span>Above 136.5%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="NGXGROUP-21" data-search="nigerian exchange group ngxgroup" data-state="above" data-target="false" data-near-target="false" data-near-key="false" data-order="21" data-daily="18.12973461595766" data-ath="-9.903504316912137">
+            <td class="security"><strong>Nigerian Exchange Group</strong><div class="security-meta"><span class="ticker">NGXGROUP</span><span class="liquidity liquidity-medium" title="Community liquidity 3/5, qualitative assessment">3/5</span></div></td>
+            <td><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></td>
+            <td class="num"><span class="price-display">₦177.4<span class="price-trend up" role="img" aria-label="Up 4.4% versus prior close" title="Up 4.4% versus prior close">▲ 4.4%</span></span></td>
+            <td class="num targets">—</td>
+            <td class="num">₦196.9<span class="badge negative-1"><span aria-hidden="true">●</span>Below 9.9%</span></td>
+            <td class="num">₦150.17<span class="badge positive-1"><span aria-hidden="true">●</span>Above 18.1%</span></td>
+            <td class="num">₦53.05<span class="badge positive-4"><span aria-hidden="true">●</span>Above 234.4%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="SEPLAT-22" data-search="seplat seplat" data-state="above" data-target="true" data-near-target="false" data-near-key="false" data-order="22" data-daily="23.915092947996165" data-ath="-3.523636363636362">
+            <td class="security"><strong>Seplat<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></strong><div class="security-meta"><span class="ticker">SEPLAT</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></td>
+            <td><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></td>
+            <td class="num"><span class="price-display">₦15,918.6<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦7,000 (+127.4%)</span></span><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦12,500 (+27.3%)</span></span></td>
+            <td class="num">₦16,500<span class="badge near"><span aria-hidden="true">●</span>Below 3.5%</span></td>
+            <td class="num">₦12,846.38<span class="badge positive-1"><span aria-hidden="true">●</span>Above 23.9%</span></td>
+            <td class="num">₦5,910.35<span class="badge positive-4"><span aria-hidden="true">●</span>Above 169.3%</span></td>
+          </tr>
+          <tr class="watch-row" data-key="DANGREF-23" data-search="dangote refinery dangref" data-state="unknown" data-target="true" data-near-target="false" data-near-key="false" data-order="23" data-daily="999999.0" data-ath="0.0">
+            <td class="security"><strong>Dangote Refinery<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></strong><div class="security-meta"><span class="ticker">DANGREF</span></div></td>
+            <td><span class="signal muted"><span aria-hidden="true">●</span>Trend data pending</span></td>
+            <td class="num"><span class="price-display">₦536<span class="price-trend up" role="img" aria-label="Up 0.2% versus prior close" title="Up 0.2% versus prior close">▲ 0.2%</span></span></td>
+            <td class="num targets"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦500 (+7.2%)</span></span><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦1,000 (-46.4%)</span></span></td>
+            <td class="num">—<span class="badge muted"><span aria-hidden="true">●</span>Not available</span></td>
+            <td class="num">—<span class="badge muted"><span aria-hidden="true">●</span>Not available</span></td>
+            <td class="num"><span class="unavailable">Not available</span></td>
+          </tr></tbody></table></div>
+<div id="mobile-list" class="mobile-list">
+          <article class="watch-card watch-row" data-key="ARADEL-0" data-search="aradel aradel" data-state="below" data-target="true" data-near-target="true" data-near-key="false" data-order="0" data-daily="-30.822214788371618" data-ath="-49.62944664031621">
+            <div class="watch-card-top">
+              <div><h2>Aradel<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></h2><div class="security-meta"><span class="ticker">ARADEL</span><span class="liquidity liquidity-medium" title="Community liquidity 3/5, qualitative assessment">3/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦1,019.5<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦2,024</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 49.6%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦1,473.74</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 30.8%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong><span class="unavailable">Not available</span></strong></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦1,270 (-19.7%)</span></span><span class="target-level target-near" title="Price target · Target-Near"><span class="target-dot" aria-hidden="true">●</span><span>₦1,050 (-2.9%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="OKOMUOIL-1" data-search="okomu oil okomuoil" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="1" data-daily="-29.179509252890192" data-ath="-42.01699716713881">
+            <div class="watch-card-top">
+              <div><h2>Okomu Oil<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></h2><div class="security-meta"><span class="ticker">OKOMUOIL</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦1,023.4<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦1,765</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 42.0%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦1,445.06</strong><span class="badge negative-3"><span aria-hidden="true">●</span>Below 29.2%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦705.16</strong><span class="badge positive-2"><span aria-hidden="true">●</span>Above 45.1%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦1,100 (-7.0%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="PRESCO-2" data-search="presco presco" data-state="below" data-target="true" data-near-target="true" data-near-key="false" data-order="2" data-daily="-20.538710964035022" data-ath="-30.00345512654401">
+            <div class="watch-card-top">
+              <div><h2>Presco<span class="target-indicator target-near" title="A monitored target is nearby" aria-label="A monitored target is nearby"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></h2><div class="security-meta"><span class="ticker">PRESCO</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦1,620.7<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦2,315.4</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 30.0%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦2,039.61</strong><span class="badge negative-3"><span aria-hidden="true">●</span>Below 20.5%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦942.38</strong><span class="badge positive-2"><span aria-hidden="true">●</span>Above 72.0%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-near" title="Price target · Target-Near"><span class="target-dot" aria-hidden="true">●</span><span>₦1,700 (-4.7%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="NAHCO-3" data-search="nahco nahco" data-state="below" data-target="false" data-near-target="false" data-near-key="false" data-order="3" data-daily="-17.888488499939626" data-ath="-42.96749986205375">
+            <div class="watch-card-top">
+              <div><h2>NAHCO</h2><div class="security-meta"><span class="ticker">NAHCO</span><span class="liquidity liquidity-medium" title="Community liquidity 3/5, qualitative assessment">3/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦129.2<span class="price-trend up" role="img" aria-label="Up 0.1% versus prior close" title="Up 0.1% versus prior close">▲ 0.1%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦226.54</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 43.0%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦157.35</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 17.9%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦70.28</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 83.8%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value">—</strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="GTCO-4" data-search="gtco gtco" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="4" data-daily="-15.97850851972391" data-ath="-32.27142402038865">
+            <div class="watch-card-top">
+              <div><h2>GTCO</h2><div class="security-meta"><span class="ticker">GTCO</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦106.3<span class="price-trend down" role="img" aria-label="Down 1.1% versus prior close" title="Down 1.1% versus prior close">▼ 1.1%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦156.95</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 32.3%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦126.52</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 16.0%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦71.42</strong><span class="badge positive-2"><span aria-hidden="true">●</span>Above 48.8%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦95 (+11.9%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="UBA-5" data-search="uba uba" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="5" data-daily="-15.189785900301922" data-ath="-33.333333333333336">
+            <div class="watch-card-top">
+              <div><h2>UBA</h2><div class="security-meta"><span class="ticker">UBA</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦36.8<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦55.2</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 33.3%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦43.39</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 15.2%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦31.58</strong><span class="badge positive-1"><span aria-hidden="true">●</span>Above 16.5%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦31 (+18.7%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="MECURE-6" data-search="mecure mecure" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="6" data-daily="-15.094517779918027" data-ath="-45.96153846153845">
+            <div class="watch-card-top">
+              <div><h2>MeCure</h2><div class="security-meta"><span class="ticker">MECURE</span><span class="liquidity liquidity-low" title="Community liquidity 1/5, qualitative assessment">1/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦56.2<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦104</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 46.0%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦66.19</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 15.1%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong><span class="unavailable">Not available</span></strong></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦45 (+24.9%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="ZENITHBANK-7" data-search="zenith bank zenithbank" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="7" data-daily="-12.430967747373023" data-ath="-24.105186267348433">
+            <div class="watch-card-top">
+              <div><h2>Zenith Bank</h2><div class="security-meta"><span class="ticker">ZENITHBANK</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦103.9<span class="price-trend up" role="img" aria-label="Up 0.9% versus prior close" title="Up 0.9% versus prior close">▲ 0.9%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦136.9</strong><span class="badge negative-3"><span aria-hidden="true">●</span>Below 24.1%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦118.65</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 12.4%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦60.71</strong><span class="badge positive-2"><span aria-hidden="true">●</span>Above 71.1%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦96 (+8.2%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="ACCESSCORP-8" data-search="access holdings accesscorp" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="8" data-daily="-10.487503186758207" data-ath="-34.166666666666664">
+            <div class="watch-card-top">
+              <div><h2>Access Holdings</h2><div class="security-meta"><span class="ticker">ACCESSCORP</span><span class="liquidity liquidity-high" title="Community liquidity 5/5, qualitative assessment">5/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦23.7<span class="price-trend up" role="img" aria-label="Up 0.9% versus prior close" title="Up 0.9% versus prior close">▲ 0.9%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦36</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 34.2%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦26.48</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 10.5%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦21.84</strong><span class="badge positive-1"><span aria-hidden="true">●</span>Above 8.5%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦21 (+12.9%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="NESTLE-9" data-search="nestlé nigeria nestle" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="9" data-daily="-10.083110350757297" data-ath="-21.944035346097202">
+            <div class="watch-card-top">
+              <div><h2>Nestlé Nigeria</h2><div class="security-meta"><span class="ticker">NESTLE</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦2,650<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-2"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦3,395</strong><span class="badge negative-3"><span aria-hidden="true">●</span>Below 21.9%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦2,947.17</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 10.1%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦1,609.35</strong><span class="badge positive-2"><span aria-hidden="true">●</span>Above 64.7%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦2,200 (+20.5%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="FIDSON-10" data-search="fidson healthcare fidson" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="10" data-daily="-8.12350080783457" data-ath="-35.531135531135526">
+            <div class="watch-card-top">
+              <div><h2>Fidson Healthcare</h2><div class="security-meta"><span class="ticker">FIDSON</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦88<span class="price-trend up" role="img" aria-label="Up 10.0% versus prior close" title="Up 10.0% versus prior close">▲ 10.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦136.5</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 35.5%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦95.78</strong><span class="badge negative-1"><span aria-hidden="true">●</span>Below 8.1%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦39.16</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 124.7%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦75 (+17.3%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦55 (+60.0%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦65 (+35.4%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="TIP-11" data-search="the initiates plc tip" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="11" data-daily="-8.001916626736937" data-ath="-43.26241134751773">
+            <div class="watch-card-top">
+              <div><h2>The Initiates Plc</h2><div class="security-meta"><span class="ticker">TIP</span><span class="liquidity liquidity-low" title="Community liquidity 1/5, qualitative assessment">1/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦24<span class="price-trend up" role="img" aria-label="Up 0.4% versus prior close" title="Up 0.4% versus prior close">▲ 0.4%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦42.3</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 43.3%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦26.09</strong><span class="badge negative-1"><span aria-hidden="true">●</span>Below 8.0%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦9.16</strong><span class="badge positive-4"><span aria-hidden="true">●</span>Above 161.9%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦18 (+33.3%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="MTNN-12" data-search="mtn nigeria mtnn" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="12" data-daily="-7.787951950582272" data-ath="-18.688524590163937">
+            <div class="watch-card-top">
+              <div><h2>MTN Nigeria</h2><div class="security-meta"><span class="ticker">MTNN</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦744<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦915</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 18.7%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦806.84</strong><span class="badge negative-1"><span aria-hidden="true">●</span>Below 7.8%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦407.07</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 82.8%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦675 (+10.2%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="FIDELITYBK-13" data-search="fidelity bank fidelitybk" data-state="below" data-target="true" data-near-target="false" data-near-key="false" data-order="13" data-daily="-5.033238366571712" data-ath="-20.841683366733466">
+            <div class="watch-card-top">
+              <div><h2>Fidelity Bank<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></h2><div class="security-meta"><span class="ticker">FIDELITYBK</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦19.75<span class="price-trend down" role="img" aria-label="Down 1.2% versus prior close" title="Down 1.2% versus prior close">▼ 1.2%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal negative-1"><span aria-hidden="true">●</span>Below 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦24.95</strong><span class="badge negative-3"><span aria-hidden="true">●</span>Below 20.8%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦20.8</strong><span class="badge negative-1"><span aria-hidden="true">●</span>Below 5.0%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦14.94</strong><span class="badge positive-2"><span aria-hidden="true">●</span>Above 32.2%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦15 (+31.7%)</span></span><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦16.3 (+21.2%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="JAIZBANK-14" data-search="jaiz bank jaizbank" data-state="near" data-target="true" data-near-target="false" data-near-key="true" data-order="14" data-daily="-4.65708921624598" data-ath="-47.50486066104991">
+            <div class="watch-card-top">
+              <div><h2>Jaiz Bank</h2><div class="security-meta"><span class="ticker">JAIZBANK</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦8.1<span class="price-trend up" role="img" aria-label="Up 1.2% versus prior close" title="Up 1.2% versus prior close">▲ 1.2%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦15.43</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 47.5%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦8.5</strong><span class="badge near"><span aria-hidden="true">●</span>Below 4.7%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦4.11</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 96.9%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦6.5 (+24.6%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="BETAGLAS-15" data-search="beta glass betaglas" data-state="near" data-target="true" data-near-target="false" data-near-key="true" data-order="15" data-daily="-3.4785463850215304" data-ath="-14.46488294314381">
+            <div class="watch-card-top">
+              <div><h2>Beta Glass</h2><div class="security-meta"><span class="ticker">BETAGLAS</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦511.5<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦598</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 14.5%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦529.93</strong><span class="badge near"><span aria-hidden="true">●</span>Below 3.5%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦229.77</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 122.6%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦400 (+27.9%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="STANBIC-16" data-search="stanbic ibtc stanbic" data-state="near" data-target="true" data-near-target="false" data-near-key="true" data-order="16" data-daily="-0.4208627686757782" data-ath="-15.672235481304696">
+            <div class="watch-card-top">
+              <div><h2>Stanbic IBTC</h2><div class="security-meta"><span class="ticker">STANBIC</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦159<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦188.55</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 15.7%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦159.67</strong><span class="badge near"><span aria-hidden="true">●</span>Below 0.4%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦87.54</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 81.6%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦135 (+17.8%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="FIRSTHOLDCO-17" data-search="firstbank firstholdco" data-state="near" data-target="true" data-near-target="true" data-near-key="true" data-order="17" data-daily="2.3264060382711005" data-ath="-38.787878787878796">
+            <div class="watch-card-top">
+              <div><h2>FirstBank<span class="target-indicator target-near" title="A monitored target is nearby" aria-label="A monitored target is nearby"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></h2><div class="security-meta"><span class="ticker">FIRSTHOLDCO</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦101<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal near"><span aria-hidden="true">●</span>Near 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦165</strong><span class="badge negative-4"><span aria-hidden="true">●</span>Below 38.8%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦98.7</strong><span class="badge near"><span aria-hidden="true">●</span>Above 2.3%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦40.99</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 146.4%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-near" title="Price target · Target-Near"><span class="target-dot" aria-hidden="true">●</span><span>₦102 (-1.0%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦89 (+13.5%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦48 (+110.4%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="FCMB-18" data-search="fcmb group fcmb" data-state="above" data-target="true" data-near-target="false" data-near-key="false" data-order="18" data-daily="6.456339970692193" data-ath="-14.827586206896559">
+            <div class="watch-card-top">
+              <div><h2>FCMB Group</h2><div class="security-meta"><span class="ticker">FCMB</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦12.35<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦14.5</strong><span class="badge negative-2"><span aria-hidden="true">●</span>Below 14.8%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦11.6</strong><span class="badge positive-1"><span aria-hidden="true">●</span>Above 6.5%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦9.09</strong><span class="badge positive-2"><span aria-hidden="true">●</span>Above 35.8%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦10 (+23.5%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="DANGCEM-19" data-search="dangote cement dangcem" data-state="above" data-target="false" data-near-target="false" data-near-key="false" data-order="19" data-daily="10.305561319775869" data-ath="-20.087248322147644">
+            <div class="watch-card-top">
+              <div><h2>Dangote Cement</h2><div class="security-meta"><span class="ticker">DANGCEM</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦1,190.7<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦1,490</strong><span class="badge negative-3"><span aria-hidden="true">●</span>Below 20.1%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦1,079.46</strong><span class="badge positive-1"><span aria-hidden="true">●</span>Above 10.3%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦613.81</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 94.0%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value">—</strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="WEMABANK-20" data-search="wema bank wemabank" data-state="above" data-target="true" data-near-target="false" data-near-key="false" data-order="20" data-daily="14.868862157365426" data-ath="-2.9166666666666563">
+            <div class="watch-card-top">
+              <div><h2>Wema Bank</h2><div class="security-meta"><span class="ticker">WEMABANK</span><span class="liquidity liquidity-high" title="Community liquidity 4/5, qualitative assessment">4/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦34.95<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦36</strong><span class="badge near"><span aria-hidden="true">●</span>Below 2.9%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦30.43</strong><span class="badge positive-1"><span aria-hidden="true">●</span>Above 14.9%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦14.78</strong><span class="badge positive-3"><span aria-hidden="true">●</span>Above 136.5%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦21.5 (+62.6%)</span></span><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦23.5 (+48.7%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="NGXGROUP-21" data-search="nigerian exchange group ngxgroup" data-state="above" data-target="false" data-near-target="false" data-near-key="false" data-order="21" data-daily="18.12973461595766" data-ath="-9.903504316912137">
+            <div class="watch-card-top">
+              <div><h2>Nigerian Exchange Group</h2><div class="security-meta"><span class="ticker">NGXGROUP</span><span class="liquidity liquidity-medium" title="Community liquidity 3/5, qualitative assessment">3/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦177.4<span class="price-trend up" role="img" aria-label="Up 4.4% versus prior close" title="Up 4.4% versus prior close">▲ 4.4%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦196.9</strong><span class="badge negative-1"><span aria-hidden="true">●</span>Below 9.9%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦150.17</strong><span class="badge positive-1"><span aria-hidden="true">●</span>Above 18.1%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦53.05</strong><span class="badge positive-4"><span aria-hidden="true">●</span>Above 234.4%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value">—</strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="SEPLAT-22" data-search="seplat seplat" data-state="above" data-target="true" data-near-target="false" data-near-key="false" data-order="22" data-daily="23.915092947996165" data-ath="-3.523636363636362">
+            <div class="watch-card-top">
+              <div><h2>Seplat<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></h2><div class="security-meta"><span class="ticker">SEPLAT</span><span class="liquidity liquidity-medium" title="Community liquidity 2/5, qualitative assessment">2/5</span></div></div>
+              <div class="close"><strong><span class="price-display">₦15,918.6<span class="price-trend flat" role="img" aria-label="Unchanged, 0.0% versus prior close" title="Unchanged, 0.0% versus prior close">— 0.0%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal positive-1"><span aria-hidden="true">●</span>Above 200D</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>₦16,500</strong><span class="badge near"><span aria-hidden="true">●</span>Below 3.5%</span></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>₦12,846.38</strong><span class="badge positive-1"><span aria-hidden="true">●</span>Above 23.9%</span></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong>₦5,910.35</strong><span class="badge positive-4"><span aria-hidden="true">●</span>Above 169.3%</span></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦7,000 (+127.4%)</span></span><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦12,500 (+27.3%)</span></span></strong></div>
+            </div>
+          </article>
+          <article class="watch-card watch-row" data-key="DANGREF-23" data-search="dangote refinery dangref" data-state="unknown" data-target="true" data-near-target="false" data-near-key="false" data-order="23" data-daily="999999.0" data-ath="0.0">
+            <div class="watch-card-top">
+              <div><h2>Dangote Refinery<span class="target-indicator target-ready" title="A monitored target is on its actionable side" aria-label="A monitored target is on its actionable side"><span class="target-indicator-mark" aria-hidden="true">✱</span></span></h2><div class="security-meta"><span class="ticker">DANGREF</span></div></div>
+              <div class="close"><strong><span class="price-display">₦536<span class="price-trend up" role="img" aria-label="Up 0.2% versus prior close" title="Up 0.2% versus prior close">▲ 0.2%</span></span></strong></div>
+            </div>
+            <div class="card-signal"><span class="signal muted"><span aria-hidden="true">●</span>Trend data pending</span></div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label">All-time high</span><strong>—</strong></div>
+              <div class="metric"><span class="metric-label">200-day SMA</span><strong>—</strong></div>
+              <div class="metric"><span class="metric-label">200-week SMA</span><strong><span class="unavailable">Not available</span></strong></div>
+              <div class="metric target-metric"><span class="metric-label">Tracked target</span><strong class="target-value"><span class="target-level target-watch" title="Price target · Target-Watch"><span class="target-dot" aria-hidden="true">●</span><span>₦500 (+7.2%)</span></span><span class="target-level target-ready" title="Price target · Target-Ready"><span class="target-dot" aria-hidden="true">●</span><span>₦1,000 (-46.4%)</span></span></strong></div>
+            </div>
+          </article><p id="empty" class="empty is-hidden">No securities match this view.</p></div>
+<footer><div class="footer-row footer-labels"><span>Sources</span><span>Last updated</span></div><div class="footer-row footer-values"><span>AFX · TradingView</span><span>26 Dec 2026 · 07:46 UTC</span></div></footer>
+</main><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' }).then(reg => reg.update()).catch(() => {}));
+}
+(() => {
+  let wasHidden = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { wasHidden = true; return; }
+    if (wasHidden) location.reload();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+})();
+(() => {
+  const search = document.getElementById('search');
+  const filter = document.getElementById('filter');
+  const sort = document.getElementById('sort');
+  const filterChoices = [...document.querySelectorAll('[data-filter-choice]')];
+  const empty = document.getElementById('empty');
+  const groups = [document.getElementById('table-body'), document.getElementById('mobile-list')];
+  const value = (row, key) => Number(row.dataset[key]);
+  const sortRows = (container, mode) => {
+    const rows = [...container.querySelectorAll('.watch-row')];
+    rows.sort((a, b) => {
+      if (mode === 'name') return a.dataset.search.localeCompare(b.dataset.search);
+      if (mode === 'order') return value(a, 'order') - value(b, 'order');
+      if (mode === 'ath') return value(a, 'ath') - value(b, 'ath');
+      return value(a, 'daily') - value(b, 'daily');
+    }).forEach(row => container.appendChild(row));
+  };
+  const apply = () => {
+    const term = search.value.trim().toLowerCase();
+    const mode = filter.value;
+    const tableRows = [...document.querySelectorAll('#table-body .watch-row')];
+    tableRows.forEach(row => {
+      const matchesSearch = !term || row.dataset.search.includes(term);
+      const matchesFilter = mode === 'all' || row.dataset.state === mode ||
+        (mode === 'target' && row.dataset.target === 'true') ||
+        (mode === 'near-target' && row.dataset.nearTarget === 'true') ||
+        (mode === 'near-key' && row.dataset.nearKey === 'true');
+      document.querySelectorAll(`.watch-row[data-key="${row.dataset.key}"]`).forEach(match => match.classList.toggle('is-hidden', !(matchesSearch && matchesFilter)));
+    });
+    groups.forEach(group => sortRows(group, sort.value));
+    const visible = tableRows.filter(row => !row.classList.contains('is-hidden')).length;
+    empty.classList.toggle('is-hidden', visible !== 0);
+    filterChoices.forEach(choice => {
+      const active = choice.dataset.filterChoice === mode;
+      choice.classList.toggle('is-active', active);
+      choice.setAttribute('aria-pressed', String(active));
+    });
+  };
+  [search, filter, sort].forEach(control => control.addEventListener(control === search ? 'input' : 'change', apply));
+  filterChoices.forEach(choice => choice.addEventListener('click', () => {
+    const choiceMode = choice.dataset.filterChoice;
+    filter.value = filter.value === choiceMode ? 'all' : choiceMode;
+    apply();
+  }));
+  apply();
+})();
+</script></body></html>
