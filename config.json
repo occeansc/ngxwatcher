@@ -74,6 +74,7 @@
       "name": "Dangote Refinery PT2",
       "symbol": "DANGREF",
       "target": 1000.0,
+      "direction": "above_or_equal",
       "near_pct": 5.0,
       "enabled": true
     },

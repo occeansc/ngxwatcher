@@ -6,7 +6,7 @@ from datetime import date, datetime, timezone
 from html import escape
 from pathlib import Path
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 UNKNOWN = 999999.0
 MINUS = "\u2212"
 
