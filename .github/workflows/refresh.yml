@@ -34,7 +34,7 @@ jobs:
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
           assert len(html) > 10000, "dashboard unexpectedly small"
-          assert "NGX Watcher" in html and "Version 1.1.1" in html
+          assert "NGX Watcher" in html and "Version 1.1.2" in html
           assert html.count("data-key=") >= 30, "watchlist rows missing"
           print("dashboard valid:", len(html), "bytes")
           PY

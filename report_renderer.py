@@ -6,7 +6,7 @@ from datetime import date, datetime, timezone
 from html import escape
 from pathlib import Path
 
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.1.2"
 UNKNOWN = 999999.0
 MINUS = "\u2212"
 
@@ -272,9 +272,9 @@ def nav_button(mode: str, label: str, count: int) -> str:
 
 
 STYLE = """
-@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url(/fonts/inter-naira.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+20A6}
-@font-face{font-family:"Source Serif";src:url(/fonts/source-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:optional}
+@font-face{font-family:Inter;src:url(/fonts/inter-naira.woff2) format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20A6}
+@font-face{font-family:"Source Serif";src:url(/fonts/source-serif.woff2) format("woff2");font-weight:200 900;font-display:optional}
 :root{color-scheme:light dark;--navy:#0b1f33;--canvas:#f2f4f6;--paper:#fff;--line:#e2e7ec;--ink:#0f2236;--muted:#55677a;--accent:#00694f;--accent-soft:#e6f4ee;--green:#096b4f;--green-soft:#e7f5ee;--red:#a81f38;--red-soft:#fcedef;--amber:#7d5300;--amber-soft:#fdf1d8;--neutral-soft:#eef1f4}
 @media(prefers-color-scheme:dark){:root{--canvas:#07121f;--paper:#0e1c2c;--line:#213347;--ink:#e8eef5;--muted:#9db0c3;--accent:#57d0a9;--accent-soft:#12332e;--green:#62d3a8;--green-soft:#11322b;--red:#ff8fa0;--red-soft:#37202b;--amber:#f0c36a;--amber-soft:#352c17;--neutral-soft:#17283a}}
 *{box-sizing:border-box}
@@ -533,7 +533,7 @@ def write_report(
 <meta name="description" content="NGX price-target and long-term trend watchlist.">
 <title>NGX Watcher · {as_of} close</title>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/icon-192.png" type="image/png">
-<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>{STYLE}</style></head>
 <body data-session="{session.isoformat()}" data-updated="{refreshed_at.isoformat(timespec="seconds")}">
