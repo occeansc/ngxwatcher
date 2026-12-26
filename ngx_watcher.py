@@ -13,12 +13,12 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 from urllib.error import URLError, HTTPError
 
-from report_renderer import write_report
+from report_renderer import money as fmt_price, write_report
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.json"
@@ -427,8 +427,42 @@ def should_alert(item: dict, quote: Quote, default_near_pct: float) -> tuple[boo
     return False, "", distance_pct
 
 
-def fmt_price(x: float) -> str:
-    return f"₦{x:,.2f}".rstrip("0").rstrip(".")
+def source_date(text: str | None) -> date | None:
+    """Read a calendar date from a quote source's timestamp, if it carries one."""
+    text = text or ""
+    iso = re.search(r"\d{4}-\d{2}-\d{2}", text)
+    named = re.search(r"\b([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})|\b(\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})", text)
+    try:
+        if iso:
+            return date.fromisoformat(iso.group(0))
+        if named:
+            month, day, year = named.group(1, 2, 3) if named.group(1) else named.group(5, 4, 6)
+            return datetime.strptime(f"{day} {month} {year}", "%d %b %Y").date()
+    except ValueError:
+        return None
+    return None
+
+
+def session_date(quotes: dict[str, Quote], rows: list[dict], dashboard: Path, now: datetime) -> date:
+    """The trading session the prices belong to, never a weekend or a repeat day."""
+    try:
+        previous = dashboard.read_text(encoding="utf-8")
+    except OSError:
+        previous = ""
+    last = re.search(r'data-session="(\d{4}-\d{2}-\d{2})"', previous)
+    closes = {row["symbol"]: "" if row["close"] is None else str(row["close"]) for row in rows}
+    # Identical closes across the whole watchlist mean the market did not trade.
+    if last and dict(re.findall(r'data-symbol="([^"]+)" data-close="([^"]*)"', previous)) == closes:
+        return date.fromisoformat(last.group(1))
+    today = now.date()
+    dated = [source_date(quote.source_updated) for quote in quotes.values()]
+    dated = [d for d in dated if d and d.weekday() < 5 and 0 <= (today - d).days <= 10]
+    if dated:
+        return max(dated)
+    day = today if now.hour >= 15 else today - timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day
 
 
 def investment_sort_key(row: dict) -> tuple:
@@ -629,7 +663,7 @@ def main() -> int:
                 prior = state.setdefault("last_alerts", {}).get(state_key)
                 if args.force or prior != today:
                     alerts.append(
-                        f"NGX Watcher — {reason}\n"
+                        f"NGX Watcher: {reason}\n"
                         f"{name} ({symbol}) is {fmt_price(quote.price)} vs PT {fmt_price(target)}"
                     )
                     state["last_alerts"][state_key] = today
@@ -680,7 +714,7 @@ def main() -> int:
                     prior = state.setdefault("last_alerts", {}).get(state_key)
                     if args.force or prior != today:
                         alerts.append(
-                            f"NGX Watcher — {reason}\n"
+                            f"NGX Watcher: {reason}\n"
                             f"{name} ({symbol}) closed {fmt_price(ma.close)} vs {timeframe} 200 SMA {fmt_price(sma)}"
                         )
                         state["last_alerts"][state_key] = today
@@ -691,10 +725,6 @@ def main() -> int:
     # value, so a visitor opening the app never changes its “Last Updated” timestamp.
     refreshed_at = datetime.now(timezone.utc)
     report_rows: list[dict] = []
-    report_dates = [ma.as_of for ma in moving_averages.values()]
-    if not report_dates:
-        report_dates = [date.fromisoformat(quote.source_updated) for quote in quotes.values() if quote.source_updated and re.fullmatch(r"\d{4}-\d{2}-\d{2}", quote.source_updated)]
-    report_as_of = max(report_dates) if report_dates else datetime.now(timezone.utc).date()
     for watchlist_order, symbol in enumerate(symbol_urls):
         item_rows = [item for item in enabled_items if item["symbol"].upper() == symbol]
         name = item_rows[0].get("name", symbol)
@@ -707,12 +737,11 @@ def main() -> int:
                 continue
             target = float(item["target"])
             target_distance = (close / target - 1.0) * 100 if close is not None else None
-            proximity = f"({target_distance:+.1f}%) " if target_distance is not None else ""
             # Legacy direction remains ignored by alert logic, but it supplies the
             # display-only target role: above-or-equal is an exit level, otherwise entry.
             role = "exit" if item.get("direction") == "above_or_equal" else "entry"
             targets.append({
-                "label": f"{fmt_price(target)} {proximity}".rstrip(),
+                "value": target,
                 "distance": target_distance,
                 "near_pct": float(item.get("near_pct", default_near_pct)),
                 "role": role,
@@ -735,6 +764,7 @@ def main() -> int:
             "watchlist_order": watchlist_order,
         })
     report_rows.sort(key=investment_sort_key)
+    report_as_of = session_date(quotes, report_rows, dashboard_path, refreshed_at)
     # Never replace a verified populated dashboard when either the quotes or the
     # free technical-fields source is unavailable for this refresh.
     preserve_existing_dashboard = (source_unavailable or technicals_source_unavailable) and dashboard_path.exists()
@@ -745,14 +775,8 @@ def main() -> int:
         else:
             write_report(
                 dashboard_path,
-                report_as_of.strftime("%A, %d %b %Y"),
+                report_as_of,
                 report_rows,
-                {
-                    "pt_count": len(target_alert_symbols),
-                    "daily_near": len(daily_sma_near_symbols),
-                    "weekly_near": len(weekly_sma_near_symbols),
-                    "weekly_unavailable": sum(1 for row in report_rows if row["weekly_200"] is None),
-                },
                 refreshed_at=refreshed_at,
                 source_label=source_label,
                 market_pulse=(
@@ -774,10 +798,10 @@ def main() -> int:
     if not args.dry_run:
         if source_unavailable or technicals_source_unavailable:
             source_name = "quote" if source_unavailable else "technical"
-            print(f"NGX Watcher: {source_name} source unavailable — existing dashboard preserved.")
+            print(f"NGX Watcher: {source_name} source unavailable, existing dashboard preserved.")
             save_json(state_path, state)
             return 0
-        print(f"NGX Watcher — {report_as_of.strftime('%d %b')} close")
+        print(f"NGX Watcher: {report_as_of.strftime('%d %b')} close")
         print(
             f"PT: {len(target_alert_symbols)} active/near · "
             f"200D: {len(daily_sma_near_symbols)} near · "
